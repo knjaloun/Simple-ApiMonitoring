@@ -6,3 +6,4 @@ dist/
 .next/
 .development.env
 .production.env
+tsconfig.build.tsbuildinfo
