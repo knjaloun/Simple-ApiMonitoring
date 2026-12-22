@@ -9,7 +9,7 @@ services:
       MYSQL_USER: ${MYSQL_USER:?{MYSQL_USER is required}
       MYSQL_PASSWORD: ${MYSQL_USER_PWD:?MYSQL_USER_PWD is required}
     ports:
-      - "${MYSQL_DB_HOST_PORT}:${MYSQL_DB_PORT}"
+      - "${MYSQL_HOST_PORT}:${MYSQL_PORT}"
     volumes:
       - mysql_data:/var/lib/mysql
 
