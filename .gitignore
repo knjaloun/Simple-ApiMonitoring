@@ -4,3 +4,6 @@ node_modules/
 .output/
 dist/
 .next/
+.development.env
+.production.env
+tsconfig.build.tsbuildinfo
