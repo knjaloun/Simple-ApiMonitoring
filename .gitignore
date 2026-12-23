@@ -7,3 +7,4 @@ dist/
 .development.env
 .production.env
 tsconfig.build.tsbuildinfo
+drizzle/

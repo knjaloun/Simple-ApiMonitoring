@@ -20,7 +20,7 @@ export class HealthService {
         const timeout = new Promise<never>((_, reject) => {
           timer = setTimeout(() => {
             reject(new Error('Database health check timed out.'));
-          }, 2000);
+          }, 4000);
         });
         await Promise.race([timeout, query]);
         return {
@@ -28,6 +28,7 @@ export class HealthService {
           timestamp: new Date(),
         };
       } catch (e: unknown) {
+        console.error('Health check failed:', e, (e as Error).cause);
         throw new ServiceUnavailableException('Database is unavailable');
       }
       finally {
