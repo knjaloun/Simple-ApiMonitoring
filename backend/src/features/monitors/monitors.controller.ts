@@ -1,9 +1,16 @@
-import { Controller, Post, Get, Body, Param } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  Param,
+  Delete,
+  HttpCode,
+} from '@nestjs/common';
 import {MonitorsService} from './monitors.service.js';
 import {registerMonitorsDto, type RegisterMonitorsDTO, type MonitorsDTO} from './monitors.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import type { User } from '../../repositories/user/user.shema.js';
-import { Monitor } from '../../repositories/monitors/monitors.shema.js';
 
 
 @Controller('/monitors')
@@ -27,5 +34,10 @@ export class MonitorsController {
   {
     const monitor = await this.monitorsService.getOne(id);
     return (monitor);
+  }
+  @Delete('/:id')
+  @HttpCode(204)
+  async removeMonitor(@Param('id') id:string ) : Promise<void> {
+    await this.monitorsService.deleteOne(id);
   }
 }

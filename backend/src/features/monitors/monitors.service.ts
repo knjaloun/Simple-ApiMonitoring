@@ -36,6 +36,10 @@ export class MonitorsService {
       return monitor;
 
   }
+  async deleteOne(monitorId:string) : Promise<void>
+  {
+    await this.monitorRepository.deleteMonitor(monitorId);
+  }
 
 
 }
