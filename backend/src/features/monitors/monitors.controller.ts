@@ -11,18 +11,22 @@ import {MonitorsService} from './monitors.service.js';
 import {registerMonitorsDto, type RegisterMonitorsDTO, type MonitorsDTO} from './monitors.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import type { User } from '../../repositories/user/user.shema.js';
+import {AnalyticsService} from '../analytics/analytics.service.js';
 
 
 @Controller('/monitors')
 export class MonitorsController {
-  constructor(private readonly monitorsService: MonitorsService) {}
+  constructor(private readonly monitorsService: MonitorsService,
+              private readonly analyticsService: AnalyticsService,) {}
   @Post()
   async create(
     @CurrentUser() currentUser: User,
     @Body({ schema: registerMonitorsDto }) body: RegisterMonitorsDTO,
   ) {
-      await this.monitorsService.register(body, currentUser.id);
+      const data = await this.monitorsService.register(body, currentUser.id);
+      await this.analyticsService.startMonitoring(data.monitorId, data.url);
       return ({status: 'ok'});
+
   }
   @Get()
   async getMonitors(@CurrentUser() currentUser : User) : Promise<MonitorsDTO[]> {
@@ -40,4 +44,10 @@ export class MonitorsController {
   async removeMonitor(@Param('id') id:string ) : Promise<void> {
     await this.monitorsService.deleteOne(id);
   }
+  @Post('/stop/:id')
+  @HttpCode(200)
+  async stopMonitoring(@Param('id') id:string ) : Promise<void> {
+    await this.analyticsService.stopMonitoring(id);
+  }
+
 }
