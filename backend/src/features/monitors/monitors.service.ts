@@ -1,0 +1,41 @@
+import {Injectable, NotFoundException} from '@nestjs/common';
+import {MonitorsRepository} from '../../repositories/monitors/monitors.repository.js';
+import { RegisterMonitorsDTO, MonitorsDTO } from './monitors.dto.js';
+import {randomUUID} from 'node:crypto';
+
+@Injectable()
+export class MonitorsService {
+  constructor(private readonly monitorRepository: MonitorsRepository)
+  {}
+
+  async register(data: RegisterMonitorsDTO, userId:string): Promise<void>
+  {
+    await this.monitorRepository.createMonitor(
+      {id: randomUUID(),
+      userId: userId,
+        name: data.name,
+        url: data.url,
+        interval: data.interval,
+        timeout: data.timeout,
+      });
+  }
+  async getAll(userId:string) : Promise<MonitorsDTO[]>
+  {
+     const response = await this.monitorRepository.findMonitors(userId);
+     if (!response)
+       return [];
+    return (response.map(({ userId, ...monitor }) => monitor))
+  }
+  async getOne(monitorId:string) : Promise<MonitorsDTO>
+  {
+    const response = await this.monitorRepository.findMonitorById(monitorId);
+    if (!response)
+      throw new NotFoundException('monitor not found');
+
+      const {userId, ...monitor} = response;
+      return monitor;
+
+  }
+
+
+}
