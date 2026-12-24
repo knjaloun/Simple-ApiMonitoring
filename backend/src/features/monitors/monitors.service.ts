@@ -8,16 +8,18 @@ export class MonitorsService {
   constructor(private readonly monitorRepository: MonitorsRepository)
   {}
 
-  async register(data: RegisterMonitorsDTO, userId:string): Promise<void>
+  async register(data: RegisterMonitorsDTO, userId:string): Promise<{monitorId:string, url: string}>
   {
+    const id = randomUUID();
     await this.monitorRepository.createMonitor(
-      {id: randomUUID(),
+      {id: id,
       userId: userId,
         name: data.name,
         url: data.url,
         interval: data.interval,
         timeout: data.timeout,
       });
+    return ({monitorId : id, url : data.url});
   }
   async getAll(userId:string) : Promise<MonitorsDTO[]>
   {
