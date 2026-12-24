@@ -7,6 +7,6 @@ export class ProfileController {
   @Get ('/me')
   async me(@CurrentUser() currentUser : User)
   {
-      return {status: 'ok', message: 'welcome back'};
+     return currentUser;
   }
 }
