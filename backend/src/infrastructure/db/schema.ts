@@ -1,4 +1,4 @@
-import {mysqlTable, varchar, boolean, mysqlEnum, timestamp, int} from 'drizzle-orm/mysql-core';
+import {mysqlTable, varchar, boolean, mysqlEnum, timestamp, int,text} from 'drizzle-orm/mysql-core';
 
 export const userTable = mysqlTable('users',{
   id: varchar('id', {length: 36}).primaryKey(),
@@ -20,4 +20,18 @@ export const monitorTable = mysqlTable('monitors', {
   timeout: int('timeout').default(30).notNull(),
   isActive: boolean('isActive').default(true).notNull(),
   createdAt: timestamp('createdAt').defaultNow().notNull(),
+});
+
+export const analyticsTable = mysqlTable('analytics', {
+  id: varchar('id', { length: 36 }).primaryKey(),
+  monitorId: varchar('monitorId', { length: 36 })
+    .notNull()
+    .references(() => monitorTable.id),
+  statusCode: int('statusCode'),
+  responseTime: int('responseTime').notNull(),
+  status: mysqlEnum('status', ['success', 'failure', 'timeout']).notNull(),
+  errorMessage: text('errorMessage'),
+  isAvailable: boolean('isAvailable').notNull(),
+  responseSize: int('responseSize').default(0).notNull(),
+  checkedAt: timestamp('checkedAt').notNull(),
 });
