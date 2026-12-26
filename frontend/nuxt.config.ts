@@ -10,6 +10,7 @@ export default defineNuxtConfig({
   },
   modules: [
     '@nuxt/fonts',
-    '@nuxt/ui'
+    '@nuxt/ui',
+    'nuxt-viewport'
   ]
 })
