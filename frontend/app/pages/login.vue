@@ -4,7 +4,6 @@ import LoginDesktopView from "~/views/auth/LoginDesktopView.vue";
 
 const viewport = useViewport();
 </script>
-
 <template>
   <LoginMobileView v-if="viewport.isLessThan('desktop')"/>
   <LoginDesktopView v-else/>
