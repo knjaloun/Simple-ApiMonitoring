@@ -12,7 +12,6 @@ import SignUpForm from '@/components/forms/SignUpForm.vue'
       </section>
       <AuthDesktopIntro />
     </div>
-
     <div class="w-1/2 h-full overflow-y-auto bg-[#f6f8f9] flex justify-center items-center">
      <div class="w-[80%] h-[70%] ">
        <section class="w-full h-30  mt-10  flex flex-col items-center ">
@@ -21,17 +20,14 @@ import SignUpForm from '@/components/forms/SignUpForm.vue'
            <p class="text-gray-700">Start Monitoring your api</p>
          </div>
        </section>
-
        <section class="w-full min-h-40">
          <SignUpForm />
        </section>
        <section class="w-full h-10  flex justify-center items-start ">
          <div class="h-6 w-80  flex justify-center items-center">
            <p class="text-gray-700">No Account yet?<NuxtLink to="/login" class="text-[#0f766e] font-semibold ml-3">Sign up</NuxtLink></p>
-
          </div>
        </section>
-
      </div>
     </div>
   </div>
