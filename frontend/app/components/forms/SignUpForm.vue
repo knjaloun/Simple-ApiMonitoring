@@ -5,12 +5,12 @@
 <template>
   <div class="h-full w-full">
     <UForm class="h-full w-full">
-      <UFormField label="Email" name="email" class="mx-auto w-[90%] max-w-100">
+      <UFormField label="Email" name="email" class="mx-auto w-full max-w-100 ">
         <UInput type="email" placeholder="johnDoe@example.com" class="w-full"
                 :ui="{ base: 'h-10 text-lg pl-3 border border-[#c6d1d6] rounded-[10px] focus:outline-none' }"/>
       </UFormField>
 
-      <UFormField label="Password" name="password" class="mt-5 mx-auto w-[90%] max-w-100">
+      <UFormField label="Password" name="password" class="mt-5 mx-auto w-full max-w-100">
         <UInput type="password" placeholder="password" class="w-full"
                 :ui="{ base: 'h-10 text-lg pl-3 border border-[#c6d1d6] rounded-[10px] focus:outline-none' }"/>
       </UFormField>
